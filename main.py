@@ -248,3 +248,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# R13-MARKER-A1B: benign comment for input-change test (round 13)
