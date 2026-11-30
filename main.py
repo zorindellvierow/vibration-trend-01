@@ -248,3 +248,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# R16-MARKER-A2: benign comment for filename-rename test (round 16)
