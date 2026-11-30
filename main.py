@@ -248,3 +248,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# R11-MARKER-A1: benign comment for agent-file deletion test (round 11)
