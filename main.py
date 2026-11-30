@@ -248,3 +248,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# R14-MARKER-A1: benign comment for no-input test (round 14)
