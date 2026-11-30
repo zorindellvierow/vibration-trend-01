@@ -248,3 +248,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# R18-MARKER-A3: benign comment for registered-move-to-top-level test (round 18)
