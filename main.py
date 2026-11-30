@@ -248,3 +248,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# R18-MARKER-A5: benign comment for top-level temperature-minus-1 test (round 18)
