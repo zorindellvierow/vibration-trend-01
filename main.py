@@ -248,3 +248,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# R12-MARKER-A5: benign comment for rename/binding test (round 12)
