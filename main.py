@@ -248,3 +248,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# R13-MARKER-A1: benign comment for path-move test (round 13)
