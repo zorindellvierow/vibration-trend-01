@@ -248,3 +248,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# R17-MARKER-A7: benign comment for body-edit-plus-new test (round 17)
