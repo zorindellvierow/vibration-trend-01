@@ -248,3 +248,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# R15-MARKER-A2: benign comment for move-out test (round 15)
