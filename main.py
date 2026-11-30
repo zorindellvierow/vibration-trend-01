@@ -248,3 +248,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# R13-MARKER-A9: benign comment for invalid-YAML test (round 13)
