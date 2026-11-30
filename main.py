@@ -248,3 +248,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# R18-MARKER-A4: benign comment for duplicate-title test (round 18)
