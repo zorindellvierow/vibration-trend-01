@@ -248,3 +248,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# R15-MARKER-A6: benign comment for delete+recreate-same-title test (round 15)
