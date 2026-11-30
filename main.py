@@ -248,3 +248,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# R15-MARKER-A3: benign comment for special-title test (round 15)
