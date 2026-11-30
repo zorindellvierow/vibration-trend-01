@@ -248,3 +248,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# R18-MARKER-A6: benign comment for delete-only test (round 18)
