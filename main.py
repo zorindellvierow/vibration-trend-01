@@ -248,3 +248,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# R16-MARKER-A7: benign comment for renamed-plus-new test (round 16)
