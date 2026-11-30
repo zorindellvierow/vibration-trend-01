@@ -248,3 +248,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# R18-MARKER-A2a: benign comment for top-level add-plus-delete test (round 18)
