@@ -248,3 +248,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# R17-MARKER-A8: benign comment for rename re-verify (round 17)
