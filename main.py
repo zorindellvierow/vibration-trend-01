@@ -248,3 +248,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# R17-MARKER-A4: benign comment for temperature-minus-1 test (round 17)
