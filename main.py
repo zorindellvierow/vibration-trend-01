@@ -248,3 +248,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# R14-MARKER-A2: benign comment for delete+recreate test (round 14)
