@@ -248,3 +248,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# R16-MARKER-A5: benign comment for body-only-change test (round 16)
