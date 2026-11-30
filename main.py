@@ -248,3 +248,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# R18-MARKER-A2b: benign comment for top-level body-edit-plus-new test (round 18)
