@@ -248,3 +248,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# R17-MARKER-A6: benign comment for add-plus-delete test (round 17)
