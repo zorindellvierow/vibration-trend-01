@@ -248,3 +248,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# R13-MARKER-A3: benign comment for unknown-model test (round 13)
