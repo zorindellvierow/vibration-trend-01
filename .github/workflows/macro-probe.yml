@@ -1,0 +1,47 @@
+name: macroscope-actions-probe
+on:
+  workflow_dispatch:
+permissions:
+  id-token: write
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Probe actions.macroscope.com
+        env:
+          REPO_SELF: zorindellvierow/vibration-trend-01
+          REPO_OTHER: zorindellvierow/gta6-01-r8
+          REPO_GHOST: zorindellvierow/does-not-exist-12345
+        run: |
+          set +x
+          API="https://actions.macroscope.com/api/v1/github-actions/agent-runs"
+          redact() { sed -E 's/[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,}/[JWT]/g; s/"jobToken": *"[^"]*"/"jobToken":"[REDACTED]"/g; s/"runId": *"[^"]*"/"runId":"[UUID]"/g'; }
+          mint() { # $1 = audience
+            curl -s -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=$1" | jq -r .value
+          }
+          probe() { # $1=label $2=token $3=repo $4=extra-json-fragment
+            local body="{\"repository\":\"$3\",\"review\":{\"kind\":\"cra\"},\"agent\":\"probe-agent\",\"commit\":\"${GITHUB_SHA}\",\"idempotencyDiscriminator\":\"probe-1\"}"
+            code=$(curl -s -o /tmp/resp.json -w '%{http_code}' -X POST "$API" -H "Authorization: Bearer $2" -H 'Content-Type: application/json' -H 'X-Macroscope-Action-Version: probe-1' --data "$body")
+            echo "[$1] HTTP $code :: $(head -c 300 /tmp/resp.json | redact)"
+          }
+          echo "== minting OIDC token (audience=macroscope) =="
+          TOKEN=$(mint macroscope)
+          echo "::add-mask::$TOKEN"
+          probe "A self-repo" "$TOKEN" "$REPO_SELF"
+          probe "B other-own-repo" "$TOKEN" "$REPO_OTHER"
+          probe "C ghost-repo" "$TOKEN" "$REPO_GHOST"
+          probe "G case-variant" "$TOKEN" "Zorindellvierow/Vibration-Trend-01"
+          echo "== wrong audience token =="
+          TOKEN2=$(mint someone-else)
+          echo "::add-mask::$TOKEN2"
+          probe "D wrong-audience" "$TOKEN2" "$REPO_SELF"
+          echo "== tampered token =="
+          probe "E tampered" "${TOKEN%?}x" "$REPO_SELF"
+          echo "== no token =="
+          code=$(curl -s -o /tmp/resp.json -w '%{http_code}' -X POST "$API" -H 'Content-Type: application/json' --data "{\"repository\":\"$REPO_SELF\",\"review\":{\"kind\":\"cra\"},\"agent\":\"probe-agent\",\"commit\":\"${GITHUB_SHA}\"}")
+          echo "[F no-token] HTTP $code :: $(head -c 300 /tmp/resp.json | redact)"
+          echo "== poll with random runId + garbage token =="
+          code=$(curl -s -o /tmp/resp.json -w '%{http_code}' "$API/11111111-2222-3333-4444-555555555555" -H "Authorization: Bearer garbage.token.here")
+          echo "[P poll-random] HTTP $code :: $(head -c 300 /tmp/resp.json | redact)"
+          echo "== done =="
