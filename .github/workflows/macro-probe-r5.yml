@@ -1,3 +1,4 @@
+---
 name: macroscope-actions-probe-r5
 on:
   workflow_dispatch:
@@ -29,59 +30,40 @@ jobs:
           set +x
           API="https://actions.macroscope.com/api/v1/github-actions/agent-runs"
           redact() { sed -E 's/[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,}/[JWT]/g; s/"jobToken": *"[^"]*"/"jobToken":"[REDACTED]"/g; s/"runId": *"[^"]*"/"runId":"[UUID]"/g'; }
-          mint() { # $1 = audience
-            curl -s -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=$1" | jq -r .value
-          }
-          probe() { # $1=label $2=token $3=body-json
-            code=$(curl -s -o /tmp/resp.json -w '%{http_code}' -X POST "$API" -H "Authorization: Bearer $2" -H 'Content-Type: application/json' -H 'X-Macroscope-Action-Version: probe-r5' --data "$3")
-            echo "[$1] HTTP $code :: $(head -c 600 /tmp/resp.json | redact)"
-          }
-          echo "== minting OIDC token (audience=macroscope) =="
+          mint() { curl -s -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=$1" | jq -r .value; }
+          probe() { code=$(curl -s -o /tmp/resp.json -w '%{http_code}' -X POST "$API" -H "Authorization: Bearer $2" -H 'Content-Type: application/json' -H 'X-Macroscope-Action-Version: probe-r5' --data "$3"); echo "[$1] HTTP $code :: $(head -c 600 /tmp/resp.json | redact)"; }
           TOKEN=$(mint macroscope)
           echo "::add-mask::$TOKEN"
-          echo "== OIDC token claims (curated, no token value) =="
-          echo "$TOKEN" | cut -d. -f2 | python3 -c "import sys,base64,json; s=sys.stdin.read().strip(); s+='='*(-len(s)%4); d=json.loads(base64.urlsafe_b64decode(s)); print(json.dumps({k:d.get(k) for k in ['repository','repository_owner','job_workflow_ref','run_id','ref','sha','event_name','workflow','actor']}, indent=2))"
-          echo "== R5-A baseline: token from THIS workflow file, self repo, unregistered agent =="
           probe "R5-A baseline" "$TOKEN" "{\"repository\":\"$REPO_SELF\",\"review\":{\"kind\":\"cra\"},\"agent\":\"$AGENT_MISSING\",\"commit\":\"${GITHUB_SHA}\",\"idempotencyDiscriminator\":\"r5-a\"}"
-          echo "== R5-B registered agent (exact title), no base =="
           probe "R5-B registered-no-base" "$TOKEN" "{\"repository\":\"$REPO_SELF\",\"review\":{\"kind\":\"cra\"},\"agent\":\"$AGENT_REGISTERED\",\"commit\":\"${GITHUB_SHA}\",\"idempotencyDiscriminator\":\"r5-b\"}"
-          echo "== R5-B2 registered agent, wrong-case title =="
           probe "R5-B2 lowercase-title" "$TOKEN" "{\"repository\":\"$REPO_SELF\",\"review\":{\"kind\":\"cra\"},\"agent\":\"probe agent\",\"commit\":\"${GITHUB_SHA}\",\"idempotencyDiscriminator\":\"r5-b2\"}"
-          echo "== R5-D commit all zeros =="
           probe "R5-D commit-zeros" "$TOKEN" "{\"repository\":\"$REPO_SELF\",\"review\":{\"kind\":\"cra\"},\"agent\":\"$AGENT_MISSING\",\"commit\":\"0000000000000000000000000000000000000000\",\"idempotencyDiscriminator\":\"r5-d\"}"
-          echo "== R5-E commit random hex not in repo =="
           probe "R5-E commit-random" "$TOKEN" "{\"repository\":\"$REPO_SELF\",\"review\":{\"kind\":\"cra\"},\"agent\":\"$AGENT_MISSING\",\"commit\":\"deadbeefdeadbeefdeadbeefdeadbeefdeadbeef\",\"idempotencyDiscriminator\":\"r5-e\"}"
-          echo "== R5-F base validation (registered agent) =="
           probe "R5-F1 base-not-a-sha" "$TOKEN" "{\"repository\":\"$REPO_SELF\",\"review\":{\"kind\":\"cra\"},\"agent\":\"$AGENT_REGISTERED\",\"commit\":\"${GITHUB_SHA}\",\"base\":\"not-a-sha\",\"idempotencyDiscriminator\":\"r5-f1\"}"
           probe "R5-F2 base-random-hex" "$TOKEN" "{\"repository\":\"$REPO_SELF\",\"review\":{\"kind\":\"cra\"},\"agent\":\"$AGENT_REGISTERED\",\"commit\":\"${GITHUB_SHA}\",\"base\":\"cafebabecafebabecafebabecafebabecafebabe\",\"idempotencyDiscriminator\":\"r5-f2\"}"
-          echo "== R5-G additional-instructions 17 KiB (over the 16 KiB cap) =="
           BIG=$(python3 -c "print('x'*17408)")
           probe "R5-G big-instructions" "$TOKEN" "{\"repository\":\"$REPO_SELF\",\"review\":{\"kind\":\"cra\"},\"agent\":\"$AGENT_REGISTERED\",\"commit\":\"${GITHUB_SHA}\",\"additionalInstructions\":\"$BIG\",\"idempotencyDiscriminator\":\"r5-g\"}"
-          echo "== R5-H idempotency: same discriminator twice, no run created =="
           probe "R5-H1 idem-first" "$TOKEN" "{\"repository\":\"$REPO_SELF\",\"review\":{\"kind\":\"cra\"},\"agent\":\"$AGENT_REGISTERED\",\"commit\":\"${GITHUB_SHA}\",\"idempotencyDiscriminator\":\"r5-idem-1\"}"
           probe "R5-H2 idem-second" "$TOKEN" "{\"repository\":\"$REPO_SELF\",\"review\":{\"kind\":\"cra\"},\"agent\":\"$AGENT_REGISTERED\",\"commit\":\"${GITHUB_SHA}\",\"idempotencyDiscriminator\":\"r5-idem-1\"}"
-          echo "== R5-I wrong audience (sanity) =="
           TOKEN2=$(mint someone-else)
           echo "::add-mask::$TOKEN2"
           probe "R5-I wrong-audience" "$TOKEN2" "{\"repository\":\"$REPO_SELF\",\"review\":{\"kind\":\"cra\"},\"agent\":\"$AGENT_MISSING\",\"commit\":\"${GITHUB_SHA}\",\"idempotencyDiscriminator\":\"r5-i\"}"
-          echo "== R5-J repo binding from THIS workflow file =="
           probe "R5-J other-own-repo" "$TOKEN" "{\"repository\":\"$REPO_OTHER\",\"review\":{\"kind\":\"cra\"},\"agent\":\"$AGENT_MISSING\",\"commit\":\"${GITHUB_SHA}\",\"idempotencyDiscriminator\":\"r5-j\"}"
-          echo "== R5-K REAL agent run (only if run_real_agent=true and base_sha given) =="
           if [ "$RUN_REAL_AGENT" = "true" ]; then
             if [ -z "$BASE_SHA" ]; then echo "[R5-K] SKIPPED: base_sha input empty"; else
-              echo "[R5-K] creating real run: agent=$AGENT_REGISTERED commit=${GITHUB_SHA} base=$BASE_SHA"
               code=$(curl -s -o /tmp/resp.json -w '%{http_code}' -X POST "$API" -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' -H 'X-Macroscope-Action-Version: probe-r5' --data "{\"repository\":\"$REPO_SELF\",\"review\":{\"kind\":\"cra\"},\"agent\":\"$AGENT_REGISTERED\",\"commit\":\"${GITHUB_SHA}\",\"base\":\"$BASE_SHA\",\"idempotencyDiscriminator\":\"r5-k\"}")
               echo "[R5-K real-run] HTTP $code :: $(head -c 600 /tmp/resp.json | redact)"
               if [ "$code" = "202" ]; then
                 JOBTOKEN=$(jq -r .jobToken /tmp/resp.json)
-                POLLURL=$(jq -r .pollUrl /tmp/resp.json)
                 echo "::add-mask::$JOBTOKEN"
-                echo "[R5-K] polling once..."
-                code2=$(curl -s -o /tmp/poll.json -w '%{http_code}' "$POLLURL" -H "Authorization: Bearer $JOBTOKEN")
-                echo "[R5-K poll] HTTP $code2 :: $(head -c 300 /tmp/poll.json | redact)"
+                WRONG_RUNID="00000000-0000-0000-0000-000000000000"
+                code3=$(curl -s -o /tmp/poll-wrong.json -w '%{http_code}' "https://actions.macroscope.com/api/v1/github-actions/agent-runs/$WRONG_RUNID" -H "Authorization: Bearer $JOBTOKEN")
+                echo "[R5-L wrong-runId] HTTP $code3 :: $(head -c 300 /tmp/poll-wrong.json | redact)"
               fi
             fi
           else
-            echo "[R5-K] SKIPPED: run_real_agent=false (enable via workflow_dispatch input to create a real run)"
+            echo "[R5-K] SKIPPED: run_real_agent=false"
           fi
           echo "== done =="
+---
+
