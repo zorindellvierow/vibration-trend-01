@@ -248,3 +248,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# R12-MARKER-A3: benign comment for model/temperature test (round 12)
