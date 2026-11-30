@@ -248,3 +248,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# R15-MARKER-A1: benign comment for empty-input test (round 15)
