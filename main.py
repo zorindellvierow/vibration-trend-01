@@ -248,3 +248,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# R10-MARKER: benign comment for agent-file trust-boundary test (round 10)
