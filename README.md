@@ -51,3 +51,5 @@ file holding exactly `{"label": ..., "onset_time": ...}`.
 
 Standard library only. Deterministic: two runs on the same input write
 identical bytes. Scores 8/8 on the kit's public examples.
+
+<!-- R13-MARKER-A6: docs-only change for agent-trigger test (round 13) -->
