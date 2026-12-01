@@ -248,3 +248,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# R27-MARKER-B7: benign comment for registered-file move six-field test (round 27)
