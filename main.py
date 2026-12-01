@@ -248,3 +248,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# R27-MARKER-B10: benign comment for requiredStatusCheck plus labels test (round 27)
