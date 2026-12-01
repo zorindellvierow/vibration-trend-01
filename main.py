@@ -248,3 +248,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# R21-MARKER-A2: benign comment for registered-file move different-name-plus-different-title test (round 21)
