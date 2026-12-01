@@ -248,3 +248,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# R27-MARKER-B1: benign comment for multi-label gating test (round 27)
