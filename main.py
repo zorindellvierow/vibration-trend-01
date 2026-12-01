@@ -248,3 +248,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# R28-MARKER-D6b: benign comment for conclusion failure + incremental test (round 28)
