@@ -248,3 +248,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# R26FU-MARKER-F1: control replica seven-field combo (round 26 follow-up)
