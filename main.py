@@ -248,3 +248,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# R19-MARKER-A7: benign comment for model-plus-temperature test (round 19)
