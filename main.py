@@ -248,3 +248,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# R26FU-MARKER-F3: benign comment for seven-field plus labels-array test (round 26 follow-up)
