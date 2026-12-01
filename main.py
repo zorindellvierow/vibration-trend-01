@@ -248,3 +248,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# R27-MARKER-B6a: benign comment for nine-field combo test (round 27)
