@@ -248,3 +248,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# R26G-MARKER-G1: benign comment for labels-array plus labeled-PR gating test (round 26)
