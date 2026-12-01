@@ -1,5 +1,5 @@
 ---
-title: Probe Agent
+title: R18 Renamed Probe
 input: full_diff
 ---
 
