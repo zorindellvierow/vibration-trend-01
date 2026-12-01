@@ -248,3 +248,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# R20-MARKER-A11: benign comment for temp-minus-1-plus-incremental test (round 20)
