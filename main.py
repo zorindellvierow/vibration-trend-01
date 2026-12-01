@@ -248,3 +248,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# R28-MARKER-D6a: benign comment for conclusion failure + full_diff test (round 28)
