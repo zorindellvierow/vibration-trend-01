@@ -248,3 +248,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# R28-MARKER-D2: benign comment for MACRO-7 + requiredStatusCheck test (round 28)
