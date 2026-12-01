@@ -248,3 +248,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# R28-MARKER-D2b: benign comment for registered + requiredStatusCheck only test (round 28)
