@@ -248,3 +248,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# R19-MARKER-A8: benign comment for input-incremental test (round 19)
