@@ -248,3 +248,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# R27-MARKER-B2: benign comment for registered-file move plus labels gating test (round 27)
