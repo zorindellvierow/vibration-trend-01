@@ -248,3 +248,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# R26-MARKER-A7: benign comment for eight-field combo with 2000-char title test (round 26)
