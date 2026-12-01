@@ -248,3 +248,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# R20-MARKER-A6c: benign comment for model-only control test (round 20)
