@@ -248,3 +248,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# R22-MARKER-A2: benign comment for registered-file move same-name-title plus input-incremental test (round 22)
