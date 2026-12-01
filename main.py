@@ -248,3 +248,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# R19-MARKER-A5: benign comment for registered-move-to-top-level-same-name test (round 19)
