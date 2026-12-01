@@ -248,3 +248,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# R22-MARKER-A1: benign comment for five-field combo test (round 22)
