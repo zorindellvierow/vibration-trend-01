@@ -248,3 +248,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# R27-MARKER-B6b: benign comment for duplicate-temperature-key test (round 27)
