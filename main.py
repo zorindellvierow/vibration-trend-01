@@ -248,3 +248,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# R27-MARKER-B1d: benign comment for label case-insensitivity test (round 27)
