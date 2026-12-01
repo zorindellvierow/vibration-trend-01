@@ -248,3 +248,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# R26-MARKER-A2: benign comment for no-input-line test (round 26)
