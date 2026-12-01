@@ -248,3 +248,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# R20-MARKER-A6: benign comment for model-plus-incremental test (round 20)
