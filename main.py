@@ -248,3 +248,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# R21-MARKER-A9: benign comment for four-field combo test (round 21)
