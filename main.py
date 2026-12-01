@@ -248,3 +248,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# R26FU-MARKER-F2: benign comment for labels-only test (round 26 follow-up)
