@@ -1,5 +1,5 @@
 ---
-title: Probe Agent
+title: R26 Renamed Probe
 input: full_diff
 ---
 
