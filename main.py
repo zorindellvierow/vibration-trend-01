@@ -248,3 +248,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# R27-MARKER-B3: benign comment for ghost-label dynamic gating test (round 27)
