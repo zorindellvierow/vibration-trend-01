@@ -248,3 +248,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# R22-MARKER-A5: benign comment for MACRO-7 rename re-verify 11 (round 22)
