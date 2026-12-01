@@ -248,3 +248,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+# R28-MARKER-D3: benign comment for thread persistent test (round 28)
